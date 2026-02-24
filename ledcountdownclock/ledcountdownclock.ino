@@ -69,6 +69,17 @@
 #define QUASTION{B01110000,B10001000,B00010000,B00100000,B00000000,B00100000}
 #define MARK{B00100000,B01110000,B01110000,B00100000,B00000000,B00100000}
 
+// Helper function to get character pattern from ASCII value
+// Returns pointer to pattern or SPACE if character not found
+byte* get_char_pattern(char c) {
+  if (c >= 'A' && c <= 'Z') {
+    return &dummy_array[c - 65][0];
+  } else if (c >= 'a' && c <= 'z') {
+    return &dummy_array[c - 53][0];
+  }
+  return &dummy_array[26][0]; // Default to SPACE
+}
+
 int latchPin = 10;
 int clockPin = 13;
 int dataPin = 11;
