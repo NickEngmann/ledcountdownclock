@@ -95,45 +95,46 @@ void setup(){
   setupSPI();
 }
 
-void display_word(int loops,byte word_print[][6],int num_patterns,int delay_langth){// this function displays your symbols
-  i = 0;// resets the counter fot the 4017
-  for(int g=0;g<6;g++)//resets the the long int where your word goes
+void display_word(int loops, byte word_print[][6], int num_patterns, int delay_length) {
+  // this function displays your symbols
+  i = 0;  // resets the counter for the 4017
+  for (int g = 0; g < 6; g++)  // resets the the long int where your word goes
     scrolling_word[g] = 0;
-  for(int x=0;x<num_patterns;x++){//main loop, goes over your symbols
-   // you will need to find a better way to make the symbols scroll my way is limited for 24 columns
+  for (int x = 0; x < num_patterns; x++) {  // main loop, goes over your symbols
+    // you will need to find a better way to make the symbols scroll my way is limited for 24 columns
 
-   for(int r=0;r<6;r++)//puts the buildes the first symbol
-      scrolling_word[r] |= word_print[x][r]; 
-    for (int z=0;z<6;z++){//the sctolling action
-        for(int p=0;p<6;p++)
-          scrolling_word[p] = scrolling_word[p] << 1;
-// end of the scrolling funcion
-      for(int t=0;t<delay_langth;t++){// delay function, it just loops over the same display
-        for(int y=0;y<6;y++){// scaning the display
-          if(i == 6){// counting up to 6 with the 4017
-            digitalWrite(Reset,HIGH);
-            digitalWrite(Reset,LOW);
+    for (int r = 0; r < 6; r++)  // puts the buildes the first symbol
+      scrolling_word[r] |= word_print[x][r];
+    for (int z = 0; z < 6; z++) {  // the scrolling action
+      for (int p = 0; p < 6; p++)
+        scrolling_word[p] = scrolling_word[p] << 1;
+      // end of the scrolling function
+      for (int t = 0; t < delay_length; t++) {  // delay function, it just loops over the same display
+        for (int y = 0; y < 6; y++) {  // scanning the display
+          if (i == 6) {  // counting up to 6 with the 4017
+            digitalWrite(Reset, HIGH);
+            digitalWrite(Reset, LOW);
             i = 0;
           }
           latchOff();
-          spi_transfer(make_word(0x01000000,y));// sending the data
-          spi_transfer(make_word(0x00010000,y));
-          spi_transfer(make_word(0x00000100,y));
+          spi_transfer(make_word(0x01000000, y));  // sending the data
+          spi_transfer(make_word(0x00010000, y));
+          spi_transfer(make_word(0x00000100, y));
           latchOn();
-          delayMicroseconds(800);//waiting a bit
+          delayMicroseconds(800);  // waiting a bit
           latchOff();
-          spi_transfer(0);// clearing the data
+          spi_transfer(0);  // clearing the data
           spi_transfer(0);
           spi_transfer(0);
           latchOn();
-          digitalWrite(clock,HIGH);//counting up with the 4017
-          digitalWrite(clock,LOW);
+          digitalWrite(clock, HIGH);  // counting up with the 4017
+          digitalWrite(clock, LOW);
           i++;
         }
       }
     }
   }
-  finish_scroll(delay_langth);
+  finish_scroll(delay_length);
 }
 
 void finish_scroll(int delay_scroll){// this function is the same as the funcion above, it just finishing scrolling
